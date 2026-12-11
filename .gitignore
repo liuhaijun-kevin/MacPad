@@ -1,0 +1,21 @@
+# Swift / Xcode
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Build outputs & packaged artifacts
+dist/
+*.app
+*.dmg
+*.zip
+
+# Web dependencies & generated offline bundle (rebuilt automatically by scripts/package_app.sh)
+web/node_modules/
+Resources/web/
+
+# macOS & IDE
+.DS_Store
+.idea/
+.vscode/

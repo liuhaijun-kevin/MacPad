@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MacPad</title>
+  <link rel="stylesheet" href="katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-light mode-edit">
+  <!-- Floating Find & Replace Bar (Notepad-- style) -->
+  <div id="find-bar" class="find-bar hidden" role="dialog" aria-label="查找和替换">
+    <div class="find-row">
+      <button id="btn-toggle-replace" class="icon-btn" title="展开/收起替换">▸</button>
+      <div class="input-wrap">
+        <input id="find-input" type="text" placeholder="查找..." autocomplete="off" spellcheck="false" />
+        <span id="find-count" class="find-count"></span>
+      </div>
+      <button id="opt-case" class="opt-btn" title="区分大小写">Aa</button>
+      <button id="opt-word" class="opt-btn" title="全词匹配">W</button>
+      <button id="opt-regex" class="opt-btn" title="正则表达式">.*</button>
+      <button id="btn-find-prev" class="icon-btn" title="上一个 (⇧Enter)">↑</button>
+      <button id="btn-find-next" class="icon-btn" title="下一个 (Enter)">↓</button>
+      <button id="btn-find-all" class="text-btn" title="在底部列出全部匹配">查找全部</button>
+      <button id="btn-find-close" class="icon-btn" title="关闭 (Esc)">✕</button>
+    </div>
+    <div id="replace-row" class="find-row replace-row hidden">
+      <span class="replace-spacer"></span>
+      <div class="input-wrap">
+        <input id="replace-input" type="text" placeholder="替换为..." autocomplete="off" spellcheck="false" />
+      </div>
+      <button id="btn-replace-one" class="text-btn" title="替换当前项">替换</button>
+      <button id="btn-replace-all" class="text-btn primary" title="替换当前文档中所有匹配">全部替换</button>
+    </div>
+  </div>
+
+  <!-- Main Editor + Preview Workspace -->
+  <div id="workspace" class="workspace">
+    <div id="editor-pane" class="editor-pane">
+      <div id="cm-host" class="cm-host"></div>
+    </div>
+    <div id="split-divider" class="split-divider" title="拖动调整分栏比例"></div>
+    <div id="preview-pane" class="preview-pane">
+      <article id="preview-content" class="markdown-body"></article>
+    </div>
+  </div>
+
+  <!-- Mermaid Zoom Lightbox -->
+  <div id="mermaid-modal" class="mermaid-modal hidden">
+    <div class="mermaid-modal-inner">
+      <button id="mermaid-modal-close" class="mermaid-modal-close">✕ 关闭</button>
+      <div id="mermaid-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="bundle.js"></script>
+</body>
+</html>
