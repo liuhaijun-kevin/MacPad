@@ -29,11 +29,13 @@ echo "==> 2. Building Universal Release Swift binary (arm64 + x86_64)..."
 cd "$ROOT_DIR"
 ARCH_LABEL="universal"
 if swift build -c release --arch arm64 --arch x86_64; then
-  BIN_PATH="$ROOT_DIR/.build/apple/Products/Release/${APP_NAME}"
+  BIN_DIR="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+  BIN_PATH="${BIN_DIR}/${APP_NAME}"
 else
   echo "WARN: Universal cross-compile unavailable, falling back to host arm64 release build..."
   swift build -c release
-  BIN_PATH="$ROOT_DIR/.build/release/${APP_NAME}"
+  BIN_DIR="$(swift build -c release --show-bin-path)"
+  BIN_PATH="${BIN_DIR}/${APP_NAME}"
   ARCH_LABEL="$(uname -m)"
   DMG_OUT="$DIST_DIR/${APP_NAME}-v${VERSION}-macOS-${ARCH_LABEL}.dmg"
   ZIP_OUT="$DIST_DIR/${APP_NAME}-v${VERSION}-macOS-${ARCH_LABEL}.zip"
